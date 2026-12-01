@@ -413,6 +413,10 @@ footer {
     transition: background 0.3s ease;
 }
 
+.major-card.has-open-menu {
+    z-index: 500;
+}
+
 .major-card:hover .major-header {
     background: linear-gradient(135deg, #fffbeb 0%, white 100%);
 }
@@ -485,17 +489,16 @@ footer {
     position: absolute;
     top: calc(100% + 8px);
     left: 0;
-    width: max-content;
-    min-width: 280px;
-    max-width: min(420px, 85vw);
-    max-height: 320px;
+    width: 340px;
+    max-width: calc(100vw - 40px);
+    max-height: 300px;
     overflow-y: auto;
-    background: white;
-    border: 2px solid var(--border);
+    background: #ffffff;
+    border: 2px solid var(--accent);
     border-radius: 12px;
-    box-shadow: 0 14px 35px rgba(15, 23, 42, 0.16);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
     padding: 12px;
-    z-index: 60;
+    z-index: 999;
 }
 
 .formation-type-group.open .formation-type-items {
