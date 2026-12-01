@@ -394,7 +394,7 @@ footer {
     background: var(--card-bg);
     border-radius: 16px;
     border: 2px solid var(--border);
-    overflow: hidden;
+    overflow: visible;
     transition: all 0.4s ease;
     animation: fadeInUp 0.5s ease-out backwards;
 }
@@ -409,6 +409,7 @@ footer {
     padding: 25px;
     background: white;
     border-bottom: 2px solid var(--border);
+    border-radius: 14px 14px 0 0;
     transition: background 0.3s ease;
 }
 
@@ -434,27 +435,38 @@ footer {
     color: var(--text-light);
 }
 
-/* Formations */
+/* Formations Dropdowns */
 .formations-list {
     padding: 25px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 .formation-type-group {
-    margin-bottom: 18px;
+    position: relative;
+    margin-bottom: 0;
 }
 
 .formation-type-title {
     font-weight: 700;
-    margin-bottom: 8px;
     color: var(--primary);
-    background: transparent;
-    border: none;
-    padding: 0;
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
     cursor: pointer;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 8px;
     font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.formation-type-title:hover,
+.formation-type-group.open .formation-type-title {
+    border-color: var(--accent);
+    background: #fffbeb;
 }
 
 .formation-type-title::after {
@@ -466,6 +478,28 @@ footer {
 
 .formation-type-group.open .formation-type-title::after {
     transform: rotate(180deg);
+}
+
+.formation-type-items {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: max-content;
+    min-width: 280px;
+    max-width: min(420px, 85vw);
+    max-height: 320px;
+    overflow-y: auto;
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 14px 35px rgba(15, 23, 42, 0.16);
+    padding: 12px;
+    z-index: 60;
+}
+
+.formation-type-group.open .formation-type-items {
+    display: block;
 }
 
 .formation-item {
@@ -515,14 +549,6 @@ footer {
     font-weight: 500;
     color: var(--primary);
     font-size: 0.95rem;
-}
-
-.formation-type-items {
-    display: none;
-}
-
-.formation-type-group.open .formation-type-items {
-    display: block;
 }
 
 .formation-badge {
