@@ -16,6 +16,23 @@ const UniversityApp = {
         });
     },
 
+    closeAllDropdowns() {
+        document.querySelectorAll('.formation-type-group.open').forEach((group) => {
+            group.classList.remove('open');
+        });
+        document.querySelectorAll('.major-card.has-open-menu').forEach((card) => {
+            card.classList.remove('has-open-menu');
+        });
+    },
+
+    wireDropdownDismissal() {
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.formation-type-group')) {
+                this.closeAllDropdowns();
+            }
+        });
+    },
+
     // --- CHANGE 1: load combined.json instead of fields.json ---
     // One fetch gives us both the fields index AND all major configs at once.
     async loadConfig() {
@@ -217,14 +234,20 @@ const UniversityApp = {
 
                 majorCard.innerHTML = `<div class="major-header"><div class="major-name">${major.name}</div><div class="major-info">${totalFormations} formation${totalFormations > 1 ? 's' : ''}</div></div><div class="formations-list">${formationsList}</div>`;
 
-                // Toggle specialty lists open/close
+                // Toggle specialty lists open/close (only one open at a time)
                 const typeTitles = majorCard.querySelectorAll('.formation-type-title');
                 typeTitles.forEach((titleEl) => {
                     titleEl.addEventListener('click', (e) => {
                         e.preventDefault();
+                        e.stopPropagation();
                         const parent = titleEl.closest('.formation-type-group');
-                        if (parent) {
-                            parent.classList.toggle('open');
+                        const wasOpen = parent && parent.classList.contains('open');
+
+                        this.closeAllDropdowns();
+
+                        if (parent && !wasOpen) {
+                            parent.classList.add('open');
+                            majorCard.classList.add('has-open-menu');
                         }
                     });
                 });
@@ -413,6 +436,7 @@ const UniversityApp = {
 document.addEventListener('DOMContentLoaded', function() {
     const path = window.location.pathname;
     UniversityApp.wireBackButtons();
+    UniversityApp.wireDropdownDismissal();
 
     if (path.includes('index.html') || path === '/' || path.endsWith('/templates/')) {
         UniversityApp.initIndexPage();

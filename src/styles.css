@@ -391,12 +391,18 @@ footer {
 
 /* Major Cards */
 .major-card {
+    position: relative;
+    z-index: 1;
     background: var(--card-bg);
     border-radius: 16px;
     border: 2px solid var(--border);
     overflow: visible;
     transition: all 0.4s ease;
     animation: fadeInUp 0.5s ease-out backwards;
+}
+
+.major-card.has-open-menu {
+    z-index: 50;
 }
 
 .major-card:hover {
@@ -411,10 +417,6 @@ footer {
     border-bottom: 2px solid var(--border);
     border-radius: 14px 14px 0 0;
     transition: background 0.3s ease;
-}
-
-.major-card.has-open-menu {
-    z-index: 500;
 }
 
 .major-card:hover .major-header {
@@ -487,18 +489,18 @@ footer {
 .formation-type-items {
     display: none;
     position: absolute;
-    top: calc(100% + 8px);
+    top: calc(100% + 6px);
     left: 0;
-    width: 340px;
-    max-width: calc(100vw - 40px);
-    max-height: 300px;
+    width: 290px;
+    max-width: calc(100vw - 32px);
+    max-height: 280px;
     overflow-y: auto;
     background: #ffffff;
     border: 2px solid var(--accent);
     border-radius: 12px;
-    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
-    padding: 12px;
-    z-index: 999;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.2);
+    padding: 10px;
+    z-index: 100;
 }
 
 .formation-type-group.open .formation-type-items {
